@@ -1,0 +1,37 @@
+{
+  "name": "tasks-app",
+  "version": "1.0.0",
+  "description": "A native macOS To-Do app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac pkg",
+    "build-dmg": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.youname.tasks",
+    "productName": "Tasks",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": [
+        { "target": "pkg", "arch": ["universal"] }
+      ]
+    },
+    "pkg": {
+      "installLocation": "/Applications",
+      "allowCurrentUserHome": false,
+      "allowRootDirectory": false
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
